@@ -1,0 +1,21 @@
+/*
+ * Copyright (c) 2025 Ekkodale GmbH. All rights reserved.
+ *
+ * This file is part of the gaeco platform system.
+ *
+ * Use of this file is governed by the terms of the license
+ * in LICENSE.md at the root of this repository.
+ * Unauthorized copying, modification, distribution, or use of this file,
+ * via any medium, is strictly prohibited except as expressly permitted
+ * under that license.
+ */
+
+/*
+ * Injected by nginx into the upstream viewer-embed page (AB#9965). The embed bundle ships without
+ * Tailwind; its fallback utilities in index.html (pinned commit 828740c) lack the pointer-events
+ * utilities. The full-size HUD overlay of the Viewport ("pointer-events-none absolute inset-0")
+ * then sits on the canvas and swallows every pointer event: no orbit, pan or zoom. These two rules
+ * restore what Tailwind would generate; upstream code stays unchanged.
+ */
+.pointer-events-none { pointer-events: none; }
+.pointer-events-auto { pointer-events: auto; }

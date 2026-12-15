@@ -1,0 +1,81 @@
+# Copyright (c) 2025 Ekkodale GmbH. All rights reserved.
+#
+# This file is part of the gaeco platform system.
+#
+# Use of this file is governed by the terms of the license
+# in LICENSE.md at the root of this repository.
+# Unauthorized copying, modification, distribution, or use of this file,
+# via any medium, is strictly prohibited except as expressly permitted
+# under that license.
+
+# Local development: published host ports, http/localhost URLs and build-from-source.
+# `docker compose up` merges this file with docker-compose.yml, and the job package of
+# tools-app-registry merges both into the packaged -local variant.
+name: ifclite
+services:
+  ifc-lite-postgres:
+    restart: "no"
+    ports:
+      - "127.0.0.1:5489:5432"
+
+  ifc-lite-viewer:
+    build:
+      # Repository root: the image builds external/ifc-lite/apps/viewer-embed as it is.
+      context: ..
+      dockerfile: Viewer/Dockerfile
+    restart: "no"
+    ports:
+      - "127.0.0.1:5196:80"
+    environment:
+      # The shell and the IFClite app plugin on its own.
+      IFCLITE_GAECO_ORIGINS: http://localhost:5000,http://localhost:3190
+      IFCLITE_MODEL_ORIGINS: http://localhost:5690
+      # Local package only: the hardened viewer accepts plain http origins on hosts other than
+      # localhost/127.0.0.1 only with this flag (40-ifclite-config.sh).
+      IFCLITE_ALLOW_HTTP: "true"
+
+  ifc-lite-server:
+    build:
+      context: ..
+      dockerfile: Server/Api/Dockerfile
+      secrets:
+        - nugetconfig
+    restart: "no"
+    ports:
+      - "127.0.0.1:5690:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      # Metadata/JWKS from inside the network, issuer as the browser sees Keycloak (F1).
+      Keycloak__ServerUrl: ${KEYCLOAK_URL}
+      Keycloak__Authority: http://${KEYCLOAK_SERVER_HOSTNAME}/realms/${KEYCLOAK_REALM}
+      Viewer__ViewerUrl: http://localhost:5196
+
+  ifc-lite-client:
+    build:
+      context: ../Client
+      dockerfile: _docker/Dockerfile
+    restart: "no"
+    ports:
+      - "127.0.0.1:3190:80"
+    environment:
+      VITE_API_URL: http://localhost:5690
+
+  ifc-lite-node-viewer:
+    restart: "no"
+    ports:
+      - "127.0.0.1:3191:80"
+    environment:
+      VITE_API_URL: http://localhost:5690
+
+  ifc-lite-file-viewer:
+    restart: "no"
+    ports:
+      - "127.0.0.1:3192:80"
+    environment:
+      VITE_API_URL: http://localhost:5690
+
+secrets:
+  nugetconfig:
+    # The NuGet config next to this file. Git-ignored, so create it from nuget.config.example once
+    # per clone. The pipelines build the image with Dockerfile_Pipe and never read this section.
+    file: ./nuget.config

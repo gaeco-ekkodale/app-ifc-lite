@@ -1,0 +1,11 @@
+*
+!external/ifc-lite/
+!Viewer/
+external/ifc-lite/**/node_modules/
+external/ifc-lite/**/dist/
+external/ifc-lite/**/target/
+external/ifc-lite/.git
+external/ifc-lite/docs/
+external/ifc-lite/tests/
+external/ifc-lite/scripts/perf/
+external/ifc-lite/*.ifc
