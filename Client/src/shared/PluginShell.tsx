@@ -22,7 +22,7 @@ import { setAccessToken } from '../api/client'
  * StandaloneApp runs without one when no Keycloak is configured.
  */
 /**
- * One cache per page, shared by every mount and every exposed module (AB#10133): the hosts rebuild a node
+ * One cache per page, shared by every mount and every exposed module: the hosts rebuild a node
  * viewer when the side pane closes or another viewer tab is chosen, and a cache per mount fetched the whole
  * graph again each time. Not per mount also means not per OIDC change (sign-in, silent renew).
  */

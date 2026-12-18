@@ -11,7 +11,7 @@
 import { RefObject, useEffect } from 'react'
 
 /**
- * CSS-pixel budget of the viewer in fullscreen (AB#9965). IFClite renders one device pixel per CSS pixel while
+ * CSS-pixel budget of the viewer in fullscreen. IFClite renders one device pixel per CSS pixel while
  * the user navigates; a full screen has 4-8x the pixels of the side pane, which is where navigation stutters on
  * weaker GPUs. Above the budget the viewer is laid out smaller and scaled up with CSS - the browser maps pointer
  * events into a transformed iframe itself, so picking, orbit and zoom keep working.

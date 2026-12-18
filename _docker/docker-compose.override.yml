@@ -9,8 +9,8 @@
 # under that license.
 
 # Local development: published host ports, http/localhost URLs and build-from-source.
-# `docker compose up` merges this file with docker-compose.yml, and the job package of
-# tools-app-registry merges both into the packaged -local variant.
+# `docker compose up` merges this file with docker-compose.yml, and the app package merges
+# both into its -local variant.
 name: ifclite
 services:
   ifc-lite-postgres:
@@ -45,7 +45,7 @@ services:
       - "127.0.0.1:5690:80"
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      # Metadata/JWKS from inside the network, issuer as the browser sees Keycloak (F1).
+      # Metadata/JWKS from inside the network, issuer as the browser sees Keycloak.
       Keycloak__ServerUrl: ${KEYCLOAK_URL}
       Keycloak__Authority: http://${KEYCLOAK_SERVER_HOSTNAME}/realms/${KEYCLOAK_REALM}
       Viewer__ViewerUrl: http://localhost:5196
@@ -77,5 +77,5 @@ services:
 secrets:
   nugetconfig:
     # The NuGet config next to this file. Git-ignored, so create it from nuget.config.example once
-    # per clone. The pipelines build the image with Dockerfile_Pipe and never read this section.
+    # per clone. The CI build does not read this section.
     file: ./nuget.config

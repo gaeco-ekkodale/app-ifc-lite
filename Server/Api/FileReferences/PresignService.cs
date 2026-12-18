@@ -32,7 +32,7 @@ public interface IPresignService
 }
 
 /// <summary>
-/// The presign rule (UC-11 2.5 D3, BR-04/BR-05):
+/// The presign rule:
 /// 1. read the node from the use case's graph with the rights of the calling user - that is the read-right check;
 /// 2. it must be a file reference (configured classification) with bucket and object key;
 /// 3. the bucket must be one of the allowed buckets (ifc-files) - the graph decides which object, never the caller;

@@ -123,7 +123,7 @@ public class PostgresOptions
         $"Host={Host};Port={Port};Database={Name};Username={User};Password={Password}";
 }
 
-/// <summary>The file references of the IFC importer (UC-11, AB#9953).</summary>
+/// <summary>The file references of the IFC importer.</summary>
 public class FileReferenceOptions
 {
     public const string SectionName = "FileReference";
@@ -136,7 +136,7 @@ public class FileReferenceOptions
 }
 
 /// <summary>Object storage (gaeco-s3, SeaweedFS behind the S3 API). The credentials stay on the server and
-/// should only be allowed to read the buckets in <see cref="AllowedBuckets"/> (BR-05).</summary>
+/// should only be allowed to read the buckets in <see cref="AllowedBuckets"/>.</summary>
 public class ObjectStorageOptions
 {
     public const string SectionName = "ObjectStorage";

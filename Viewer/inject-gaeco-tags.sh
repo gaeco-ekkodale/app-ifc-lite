@@ -13,11 +13,11 @@
 # apps/viewer-embed index.html - the upstream source stays unchanged. Puts the gaeco tags right
 # before </head>, i.e. after the upstream module script: classic scripts run during parsing, module
 # scripts only afterwards, so the guard rewrites allowOrigin/parentOrigin before the upstream
-# bridge reads them (BR-06).
-#   gaeco-embed.css       restores pointer-events utilities the embed bundle lacks (AB#9965)
+# bridge reads them.
+#   gaeco-embed.css       restores pointer-events utilities the embed bundle lacks
 #   gaeco-config.js       origin allowlist, written at container start by 40-ifclite-config.sh
 #   gaeco-embed-guard.js  forces allowOrigin/parentOrigin to the configured origins
-#   gaeco-embed-ext.js    context zoom after FIT_TO_VIEW (AB#9965)
+#   gaeco-embed-ext.js    context zoom after FIT_TO_VIEW
 # Fails the build unless </head> occurs exactly once before and the tags sit in front of it after.
 set -eu
 

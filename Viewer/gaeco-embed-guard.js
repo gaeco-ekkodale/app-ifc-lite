@@ -13,7 +13,7 @@
 // The upstream bridge reads its origin allowlist from the URL (?allowOrigin=, ?parentOrigin=) and
 // accepts every origin when it is empty. This guard rewrites both parameters to the origins
 // configured for this container (window.IFCLITE_GAECO.origins, see 40-ifclite-config.sh), so a
-// framing page cannot widen the allowlist (BR-06, test T2). Upstream code stays unchanged.
+// framing page cannot widen the allowlist. Upstream code stays unchanged.
 (function () {
   'use strict';
   var config = window.IFCLITE_GAECO || {};

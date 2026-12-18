@@ -8,7 +8,7 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-# IFClite - fast browser IFC viewer (LTplus-AG/ifc-lite, MPL-2.0) for published IFC models (UC-11).
+# IFClite - fast browser IFC viewer (LTplus-AG/ifc-lite, MPL-2.0) for published IFC models.
 #   ifc-lite-server      resolves nodes to their IFC models with the user's read rights (projections of the
 #                        use case, state and access topics in its own database) and streams the IFC from
 #                        gaeco-s3 through short-lived signed URLs. Writes nothing to the graph.
@@ -47,7 +47,7 @@ services:
     image: ${IMAGE_BASE_PATH}/ifc-lite-viewer:${IFCLITE_VIEWER_TAG}
     restart: unless-stopped
     environment:
-      # Only the gaeco shell may frame and drive the viewer (CSP frame-ancestors + allowOrigin, BR-06).
+      # Only the gaeco shell may frame and drive the viewer (CSP frame-ancestors + allowOrigin).
       IFCLITE_GAECO_ORIGINS: https://${PLUGINHOST_CLIENT_HOSTNAME}
       # The viewer loads models only from the signed URLs of the IFClite server (CSP connect-src).
       IFCLITE_MODEL_ORIGINS: https://ifclite.api.${DOMAIN}
@@ -86,8 +86,7 @@ services:
       Database__Name: ifclite
       Database__User: ifclite
       Database__Password: ${IFCLITE_POSTGRES_PASSWORD}
-      # Keycloak - issuer (token "iss", public address) and metadata/JWKS address stay separate
-      # (local-e2e FINDINGS F1).
+      # Keycloak - issuer (token "iss", public address) and metadata/JWKS address stay separate.
       Keycloak__ServerUrl: https://${KEYCLOAK_SERVER_HOSTNAME}
       Keycloak__Realm: ${KEYCLOAK_REALM}
       Keycloak__Authority: https://${KEYCLOAK_SERVER_HOSTNAME}/realms/${KEYCLOAK_REALM}
@@ -95,7 +94,7 @@ services:
       # the state topics of the use cases assigned to app-ifc-lite in PlatformConfig.
       Kafka__Address: ${KAFKA_ADDRESS}
       Kafka__TokenEndpoint: ${KEYCLOAK_URL}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/token
-      # The IFC archive of the IFC importer in gaeco-s3; the credentials should only read IFCLITE_S3_BUCKETS (BR-05).
+      # The IFC archive of the IFC importer in gaeco-s3; the credentials should only read IFCLITE_S3_BUCKETS.
       ObjectStorage__ServiceUrl: ${S3_ADDRESS}
       ObjectStorage__AccessKey: ${S3_ACCESS_KEY}
       ObjectStorage__SecretKey: ${S3_SECRET_KEY}

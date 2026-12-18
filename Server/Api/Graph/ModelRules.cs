@@ -35,7 +35,7 @@ public enum NodeKind
 public sealed record Ancestry(IReadOnlyList<string> Projects, string? StoreyId, IReadOnlyList<string> Path);
 
 /// <summary>
-/// The rules from a selected node to the IFC models that show it, free of I/O (UC-11 2.5):
+/// The rules from a selected node to the IFC models that show it, free of I/O:
 /// element → up the spatial structure (parent → child edges of the IFC importer) to the IfcProject;
 /// platform building → BuildingHasIfcBuilding → IfcBuilding → up to the IfcProject; IfcProject ← mont:isAbout ← mont:IfcFileResource.
 /// IFClite resolves the GlobalId in the loaded models itself (SELECT_BY_GUID); gaeco stores no mapping.

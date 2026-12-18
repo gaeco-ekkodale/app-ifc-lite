@@ -19,9 +19,9 @@ import { useViewerSession } from '../viewer/useViewerSession'
 import { Message, PREPARING, StatusBar, ViewerFrame } from './ViewerFrame'
 
 /**
- * The selected node in the IFC models of its project (UC-11 B). The server resolves the node to its
+ * The selected node in the IFC models of its project. The server resolves the node to its
  * models, GlobalId and storey with the user's rights. Follows the selection itself: models already
- * loaded stay, only new ones are added (A5). An element the user picks in the model becomes the focus of
+ * loaded stay, only new ones are added. An element the user picks in the model becomes the focus of
  * the view bar at once and the selection (`onPick`); the view then stays where the user is. A click into
  * empty space returns the view bar to the selected node.
  */
@@ -113,7 +113,7 @@ export function NodeInModel({ selection, onPick }: { selection: Selection; onPic
     let cancelled = false
     const sources = data.models.map((m) => ({ useCaseId: data.useCaseId, fileNodeId: m.fileNodeId, name: m.name }))
 
-    // The storey (selected or the element's), resolved once per storey (AB#10133).
+    // The storey (selected or the element's), resolved once per storey.
     const storeyId = data.storeyId
     const storey: StoreyContext | undefined = storeyId
       ? { key: storeyId, load: () => getStoreyGlobalIds(data.useCaseId, storeyId) }

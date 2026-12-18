@@ -33,7 +33,7 @@ export function ViewerFrame({
   /** While the first models load into an empty viewer: what is happening (centred, instead of an empty canvas). */
   loading?: string
 }) {
-  // The whole viewer area goes fullscreen in place (AB#9965): no navigation, models stay loaded,
+  // The whole viewer area goes fullscreen in place: no navigation, models stay loaded,
   // Esc returns to exactly where the user was.
   const area = useRef<HTMLDivElement>(null)
   useFullscreenRenderScale(area, container)

@@ -17,7 +17,7 @@ export interface ClientConfig {
   viewerUrl: string
 }
 
-/** POST /api/presign: a short-lived URL the viewer loads the IFC from, issued only with read access (BR-04). */
+/** POST /api/presign: a short-lived URL the viewer loads the IFC from, issued only with read access. */
 export interface Presigned {
   fileNodeId: string
   url: string

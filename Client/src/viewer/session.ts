@@ -54,7 +54,7 @@ export type Presign = (source: ModelSource) => Promise<Presigned>
 /** GlobalIds of a storey's elements, for the storey views. */
 export type ContextLoader = () => Promise<string[]>
 
-/** The storey shown: the same key for the storey and every element of it, so it is resolved once (AB#10133). */
+/** The storey shown: the same key for the storey and every element of it, so it is resolved once. */
 export interface StoreyContext {
   key: string
   load: ContextLoader
@@ -143,7 +143,7 @@ class LoadCancelled extends Error {
 }
 
 /**
- * One IFClite viewer with the models of one or more file references (UC-11 B4-B6):
+ * One IFClite viewer with the models of one or more file references:
  * presign → ADD_MODEL per file reference (each only once), SELECT_BY_GUID across all models, FIT_TO_VIEW.
  */
 export class ViewerSession {
@@ -229,7 +229,7 @@ export class ViewerSession {
     return this.sectionSending
   }
 
-  /** Frames the focused element, then steps back a little so its surroundings are visible (AB#9965). */
+  /** Frames the focused element, then steps back a little so its surroundings are visible. */
   private async frameFocus(): Promise<void> {
     await this.embed.fitToView(this.focus)
     this.extension?.({ source: 'gaeco-ifclite-ext', type: 'ZOOM_OUT', steps: CONTEXT_ZOOM_STEPS })
@@ -242,7 +242,7 @@ export class ViewerSession {
   private building: string | undefined
 
   /**
-   * Models are kept while the user stays in one building (AB#9965): later elements only add what is missing.
+   * Models are kept while the user stays in one building: later elements only add what is missing.
    * Entering another building removes the models of the previous one first, so memory does not grow.
    */
   async enterBuilding(key: string): Promise<void> {
@@ -314,7 +314,7 @@ export class ViewerSession {
       throw new Error(`${name}: ${message}`, { cause: error })
     }
     if (generation !== this.generation) {
-      // The user left the building while this model loaded (B2): it must not stay in the next one.
+      // The user left the building while this model loaded: it must not stay in the next one.
       await this.removeModel(modelId)
       throw new LoadCancelled()
     }
@@ -372,7 +372,7 @@ export class ViewerSession {
 
   /**
    * Selects the element in whichever loaded model holds it and shows it. With a context (its storey from the
-   * graph) the storey view is the default: elements rarely need the whole building (AB#9965). False: no
+   * graph) the storey view is the default: elements rarely need the whole building. False: no
    * model contains it (E6).
    */
   async show(globalId: string, context?: StoreyContext): Promise<boolean> {
@@ -461,7 +461,7 @@ export class ViewerSession {
     await this.embed.fitToView()
   }
 
-  // ---- view controls (AB#9965): only existing embed commands, no camera code of our own ----
+  // ---- view controls: only existing embed commands, no camera code of our own ----
 
   private focus: number[] = []
   private focusGuid: string | undefined
@@ -661,7 +661,7 @@ export class ViewerSession {
     this.listeners.forEach((listener) => listener())
   }
 
-  // ---- picks (AB#9967): what the user clicks in the viewer ----
+  // ---- picks: what the user clicks in the viewer ----
 
   /**
    * IFClite reports every change of its selection as ENTITY_SELECTED, the session's own SELECT_BY_GUID included;

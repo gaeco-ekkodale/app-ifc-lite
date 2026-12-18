@@ -13,8 +13,8 @@ using Gaeco.IfcLite.Api.Graph;
 namespace Gaeco.IfcLite.Api.FileReferences;
 
 /// <summary>
-/// Vocabulary of the viewer-neutral file reference the IFC importer writes per IFC upload (UC-11 2.5,
-/// AB#9953): <c>mont:IfcFileResource ⊑ mont:DigitalResource</c>, <c>mont:isAbout</c> → IfcProject.
+/// Vocabulary of the viewer-neutral file reference the IFC importer writes per IFC upload:
+/// <c>mont:IfcFileResource ⊑ mont:DigitalResource</c>, <c>mont:isAbout</c> → IfcProject.
 /// Properties are matched by their local name, so the guideline may put them into any namespace.
 /// </summary>
 public static class FileReferenceVocabulary

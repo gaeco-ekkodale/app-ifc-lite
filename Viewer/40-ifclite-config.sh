@@ -21,8 +21,8 @@
 # (inject-gaeco-tags.sh), not here.
 #
 # IFCLITE_GAECO_ORIGINS  comma separated gaeco origins allowed to frame and drive the viewer
-#                        (PluginHost, InstanceService, AdapterHost, IFClite client). Required -
-#                        an empty allowlist would allow every origin upstream (BR-06).
+#                        (PluginHost, InstanceService, IFClite client). Required -
+#                        an empty allowlist would allow every origin upstream.
 # IFCLITE_MODEL_ORIGINS  comma separated origins the viewer may load models from (public
 #                        gaeco-s3 host of the presigned URLs). Required.
 # IFCLITE_ALLOW_HTTP     "true" accepts plain http:// origins on any host (local package only).
@@ -76,7 +76,7 @@ gaeco_origins=$(normalise_origins IFCLITE_GAECO_ORIGINS "${IFCLITE_GAECO_ORIGINS
 model_origins=$(normalise_origins IFCLITE_MODEL_ORIGINS "${IFCLITE_MODEL_ORIGINS:-}") || exit 1
 
 if [ -z "$gaeco_origins" ]; then
-  echo "40-ifclite-config: IFCLITE_GAECO_ORIGINS is empty - refusing to start an open viewer (BR-06)." >&2
+  echo "40-ifclite-config: IFCLITE_GAECO_ORIGINS is empty - refusing to start an open viewer." >&2
   exit 1
 fi
 if [ -z "$model_origins" ]; then

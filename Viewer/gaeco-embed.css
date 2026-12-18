@@ -11,7 +11,7 @@
  */
 
 /*
- * Injected by nginx into the upstream viewer-embed page (AB#9965). The embed bundle ships without
+ * Injected by nginx into the upstream viewer-embed page. The embed bundle ships without
  * Tailwind; its fallback utilities in index.html (pinned commit 828740c) lack the pointer-events
  * utilities. The full-size HUD overlay of the Viewport ("pointer-events-none absolute inset-0")
  * then sits on the canvas and swallows every pointer event: no orbit, pan or zoom. These two rules

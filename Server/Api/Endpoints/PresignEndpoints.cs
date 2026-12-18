@@ -28,7 +28,7 @@ public sealed record PresignResponse(
 
 /// <summary>
 /// <c>POST /api/presign {useCaseId, fileNodeId}</c>: a short-lived presigned GET for the IFC of a file reference,
-/// only if the caller may read that file reference in the use case (UC-11 D3, BR-04).
+/// only if the caller may read that file reference in the use case.
 /// 404 = not found or not readable (not distinguished), 422 = readable but not a presignable file reference.
 /// </summary>
 public sealed class PresignEndpoint(IPresignService presign) : Endpoint<PresignRequest, PresignResponse>

@@ -21,7 +21,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Gaeco.IfcLite.Api.Tests.Unit;
 
-/// <summary>The HTTP surface of the presign endpoint with a fake graph (test T1, BR-04). Authentication is
+/// <summary>The HTTP surface of the presign endpoint with a fake graph. Authentication is
 /// switched off here, and no projection runs: the graph answers as one user would see it.</summary>
 public class PresignEndpointTests : IClassFixture<PresignEndpointTests.Factory>
 {

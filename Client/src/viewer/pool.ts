@@ -13,7 +13,7 @@ import { presign } from '../api/ifclite'
 import { EmbedLike, errorText, ExtensionMessage, ViewerSession } from './session'
 
 /**
- * Keeps one IFClite viewer alive across unmounts of the wrapper (AB#9965). The hosts rebuild a node viewer
+ * Keeps one IFClite viewer alive across unmounts of the wrapper. The hosts rebuild a node viewer
  * when the side pane closes or another viewer tab is chosen; without this, every return would boot the
  * iframe again (WASM, WebGPU, download, parse). The idle viewer's iframe is parked in a hidden element with
  * `moveBefore()`, which keeps an iframe's document alive; plain re-insertion would reload it. Browsers

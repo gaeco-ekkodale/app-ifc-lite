@@ -68,7 +68,7 @@ export function useViewerSession(viewerUrl: string | undefined, enabled = true) 
       if (cancelled) return
       setState({ status: 'starting' })
       try {
-        // A viewer kept from an earlier mount comes back with its models (pool.ts, AB#9965).
+        // A viewer kept from an earlier mount comes back with its models (pool.ts).
         const lease = await viewerPool.acquire(viewerUrl, host)
         if (cancelled) {
           lease.release()

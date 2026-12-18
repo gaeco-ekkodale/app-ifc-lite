@@ -17,7 +17,7 @@ const TURN_DEGREES = 45
 const DEFAULT_SECTION_HEIGHT = 40
 
 /**
- * Minimal view bar (AB#9965), top right (bottom right belongs to the hosts' floating buttons):
+ * Minimal view bar, top right (bottom right belongs to the hosts' floating buttons):
  *  - view mode: Gebäude | Geschoss | Durchsicht - for an element or a storey the storey is the default;
  *  - Blick: Draufsicht (SET_VIEW top), 3D-Ansicht and ↺/↻ (SET_CAMERA around the camera target), Schnitt
  *    (SET_SECTION, horizontal, height slider);

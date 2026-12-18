@@ -38,7 +38,3 @@ nuget.config
 !nuget.config.example
 !/nuget.config
 
-# IFClite tools
-tools/e2e/node_modules/
-tools/e2e/out/
-__pycache__/

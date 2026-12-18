@@ -96,7 +96,7 @@ public static class ServiceExtensions
         return services;
     }
 
-    /// <summary>Presigner and the presign rule. The service writes nothing to the graph (BR-03).</summary>
+    /// <summary>Presigner and the presign rule. The service writes nothing to the graph.</summary>
     public static IServiceCollection AddPresigning(this IServiceCollection services)
     {
         services.AddSingleton(TimeProvider.System);

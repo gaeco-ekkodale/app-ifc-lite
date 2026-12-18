@@ -9,8 +9,8 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-# Container smoke test of the static viewer image (POSIX sh, docker, curl). Run by the NUKE target
-# ViewerSmokeTest (ViewerCI / ViewerCD) and locally, e.g. from Git Bash:
+# Container smoke test of the static viewer image (POSIX sh, docker, curl). Run by the CI build
+# and locally, e.g. from Git Bash:
 #   sh Viewer/smoke-test.sh local/ifc-lite-viewer:dev
 # Starts throw-away containers with their own names and a free host port (SMOKE_PORT, default
 # 18196) and removes them again; running stacks are not touched.

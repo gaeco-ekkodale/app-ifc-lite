@@ -48,7 +48,8 @@ Server in local mode, and a NuGet source with the `Gaeco.*` packages.
    git submodule update --init --depth 1      # in an existing clone
    ```
 
-2. Copy `_docker/nuget.config.example` to `_docker/nuget.config` (build secret of the server image).
+2. Copy `_docker/nuget.config.example` to `_docker/nuget.config` (build secret of the server image)
+   and enter a GitHub token with `read:packages`: the `Gaeco.*` packages come from GitHub Packages.
 3. Run `start.bat` in the repository root:
 
    | Command | What it does |

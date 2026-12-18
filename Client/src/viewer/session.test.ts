@@ -162,7 +162,7 @@ describe('ViewerSession', () => {
     expect(embed.removed).toEqual(['m1', 'm2'])
   })
 
-  it('loads every model once and finds the element in the model that contains it (A1, A5)', async () => {
+  it('loads every model once and finds the element in the model that contains it', async () => {
     const embed = new FakeEmbed()
     embed.guidsByName = { 'arch.ifc': ['wall-1'], 'hvac.ifc': ['duct-1'] }
     const session = new ViewerSession(embed, presign)
@@ -209,7 +209,7 @@ describe('ViewerSession', () => {
 
   const quick: LoadTiming = { pollMs: 1, stallMs: 40, maxWaitMs: 2_000 }
 
-  it('finds the real id of a large model the SDK gave up on, so it can be removed later (B1)', async () => {
+  it('finds the real id of a large model the SDK gave up on, so it can be removed later', async () => {
     const embed = new FakeEmbed()
     embed.addResults.push((url, name) => {
       // The viewer goes on loading; MODEL_LOADED carries no id (upstream sends only stats).
@@ -237,7 +237,7 @@ describe('ViewerSession', () => {
     expect(report.failed[0].message).toMatch(/lädt das Modell nicht weiter/)
   })
 
-  it('removes a model that finishes after its building was left, and loads nothing more for it (B2)', async () => {
+  it('removes a model that finishes after its building was left, and loads nothing more for it', async () => {
     const embed = new FakeEmbed()
     let finish: (() => void) | undefined
     embed.addResults.push((url, name) => new Promise((resolve) => (finish = () => resolve(embed.register(url, name)))))
@@ -346,7 +346,7 @@ describe('ViewerSession', () => {
     ])
   })
 
-  it('does not take the echo of its own selection for a pick (AB#9967)', async () => {
+  it('does not take the echo of its own selection for a pick', async () => {
     vi.useFakeTimers()
     try {
       const embed = new FakeEmbed()
@@ -435,7 +435,7 @@ describe('ViewerSession', () => {
     expect(embed.colors[1000]).toEqual([0.8, 0.8, 0.8, 0.15])
   })
 
-  it('an element opens in its storey; building, storey and Durchsicht switch cleanly (AB#9965)', async () => {
+  it('an element opens in its storey; building, storey and Durchsicht switch cleanly', async () => {
     const embed = new FakeEmbed()
     // The fake gives one id per model; the "slab" of the storey lives in the second model here.
     embed.guidsByName = { 'arch.ifc': ['wall-1'], 'hvac.ifc': ['duct-1', 'slab-1'] }
@@ -481,7 +481,7 @@ describe('ViewerSession', () => {
     expect(changes).toBeGreaterThan(0)
   })
 
-  it('resolves the storey of an element once for all its elements (AB#10133)', async () => {
+  it('resolves the storey of an element once for all its elements', async () => {
     const embed = new FakeEmbed()
     embed.guidsByName = { 'arch.ifc': ['wall-1', 'door-1'], 'hvac.ifc': ['slab-1'] }
     const session = new ViewerSession(embed, presign)
@@ -498,7 +498,7 @@ describe('ViewerSession', () => {
     expect(embed.isolated).toEqual(expect.arrayContaining([1000, 2000]))
   })
 
-  it('a storey shows only itself; element, other storey and building follow in place (AB#9965)', async () => {
+  it('a storey shows only itself; element, other storey and building follow in place', async () => {
     const embed = new FakeEmbed()
     // One id per model: storey 1 lives in arch (1000), storey 2 in hvac (2000).
     embed.guidsByName = { 'arch.ifc': ['wall-1', 'door-1'], 'hvac.ifc': ['duct-2'] }
@@ -646,7 +646,7 @@ describe('ViewerSession', () => {
     expect(embed.typeVisibility).toEqual({ spaces: false, spatialZones: false, openings: false, virtualElements: false })
   })
 
-  it('keeps models within a building and drops them when another building is entered (AB#9965)', async () => {
+  it('keeps models within a building and drops them when another building is entered', async () => {
     const embed = new FakeEmbed()
     const session = new ViewerSession(embed, presign)
     await session.enterBuilding('b1')
@@ -661,7 +661,7 @@ describe('ViewerSession', () => {
     expect(session.isLoaded('arch')).toBe(false)
   })
 
-  it('steps back from a framed element through the viewer extension (AB#9965)', async () => {
+  it('steps back from a framed element through the viewer extension', async () => {
     const embed = new FakeEmbed()
     embed.guidsByName = { 'arch.ifc': ['wall-1'] }
     const messages: unknown[] = []

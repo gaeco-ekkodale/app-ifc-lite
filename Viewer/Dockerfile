@@ -8,7 +8,7 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-# Static IFClite embed viewer (AB#9957). Builds external/ifc-lite/apps/viewer-embed from the pinned
+# Static IFClite embed viewer. Builds external/ifc-lite/apps/viewer-embed from the pinned
 # submodule WITHOUT changing upstream code and serves it with nginx under /v1 (the path the
 # @ifc-lite/embed-sdk frames). Headers, origin allowlist and CSP come from Viewer/.
 # Context: repository root. Smoke test of the built image: Viewer/smoke-test.sh <image>.
